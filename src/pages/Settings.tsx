@@ -1,28 +1,28 @@
-import React, { useState, useEffect } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from '@/src/components/ui/card';
-import { Input } from '@/src/components/ui/input';
-import { Button } from '@/src/components/ui/button';
-import { Label } from '@/src/components/ui/label';
-import { Switch } from '@/src/components/ui/switch';
-import { Settings as SettingsIcon, Globe, Shield, Save, ArrowLeft } from 'lucide-react';
-import { toast } from 'sonner';
+import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle, CardFooter } from "@/src/components/ui/card";
+import { Input } from "@/src/components/ui/input";
+import { Button } from "@/src/components/ui/button";
+import { Label } from "@/src/components/ui/label";
+import { Switch } from "@/src/components/ui/switch";
+import { Settings as SettingsIcon, Globe, Shield, Save, ArrowLeft } from "lucide-react";
+import { toast } from "sonner";
 
 export default function Settings() {
   const navigate = useNavigate();
-  const [examUrl, setExamUrl] = useState('');
-  const [schoolName, setSchoolName] = useState('SMPN 1 Manonjaya');
-  const [examTitle, setExamTitle] = useState('Ujian Sumatif Akhir Jenjang');
+  const [examUrl, setExamUrl] = useState("");
+  const [schoolName, setSchoolName] = useState("SMPN SATAP 1 PAGERAGEUNG");
+  const [examTitle, setExamTitle] = useState("Ujian Sumatif Akhir Jenjang");
   const [isLocked, setIsLocked] = useState(true);
-  const [password, setPassword] = useState('');
+  const [password, setPassword] = useState("");
   const [isAuthenticated, setIsAuthenticated] = useState(false);
 
   useEffect(() => {
-    const defaultUrl = 'https://ayifauzi21-cyber.github.io/portalsajbk26/';
-    const savedUrl = localStorage.getItem('exambro_url') || defaultUrl;
-    const savedSchool = localStorage.getItem('exambro_school') || 'SMPN 1 Manonjaya';
-    const savedTitle = localStorage.getItem('exambro_title') || 'Ujian Sumatif Akhir Jenjang';
-    
+    const defaultUrl = "https://asatbk-satap.vercel.app/";
+    const savedUrl = localStorage.getItem("exambro_url") || defaultUrl;
+    const savedSchool = localStorage.getItem("exambro_school") || "SMPN SATAP 1 PAGERAGEUNG";
+    const savedTitle = localStorage.getItem("exambro_title") || "Ujian Sumatif Akhir Jenjang";
+
     setExamUrl(savedUrl);
     setSchoolName(savedSchool);
     setExamTitle(savedTitle);
@@ -30,31 +30,31 @@ export default function Settings() {
 
   const handleLogin = (e: React.FormEvent) => {
     e.preventDefault();
-    if (password === 'admin123') {
+    if (password === "admin123") {
       setIsAuthenticated(true);
-      toast.success('Akses Diberikan');
+      toast.success("Akses Diberikan");
     } else {
-      toast.error('Password Salah');
+      toast.error("Password Salah");
     }
   };
 
   const handleSave = () => {
     if (!examUrl) {
-      toast.error('URL Ujian tidak boleh kosong');
+      toast.error("URL Ujian tidak boleh kosong");
       return;
     }
-    
+
     // Add protocol if missing
     let finalUrl = examUrl;
-    if (!finalUrl.startsWith('http://') && !finalUrl.startsWith('https://')) {
-      finalUrl = 'https://' + finalUrl;
+    if (!finalUrl.startsWith("http://") && !finalUrl.startsWith("https://")) {
+      finalUrl = "https://" + finalUrl;
     }
 
-    localStorage.setItem('exambro_url', finalUrl);
-    localStorage.setItem('exambro_school', schoolName);
-    localStorage.setItem('exambro_title', examTitle);
-    toast.success('Pengaturan Berhasil Disimpan');
-    navigate('/');
+    localStorage.setItem("exambro_url", finalUrl);
+    localStorage.setItem("exambro_school", schoolName);
+    localStorage.setItem("exambro_title", examTitle);
+    toast.success("Pengaturan Berhasil Disimpan");
+    navigate("/");
   };
 
   if (!isAuthenticated) {
@@ -74,14 +74,7 @@ export default function Settings() {
             <CardContent className="space-y-4">
               <div className="space-y-2">
                 <Label htmlFor="password">Password</Label>
-                <Input 
-                  id="password" 
-                  type="password" 
-                  placeholder="••••••••"
-                  value={password}
-                  onChange={(e) => setPassword(e.target.value)}
-                  autoFocus
-                />
+                <Input id="password" type="password" placeholder="••••••••" value={password} onChange={(e) => setPassword(e.target.value)} autoFocus />
               </div>
             </CardContent>
             <CardFooter>
@@ -100,7 +93,7 @@ export default function Settings() {
       <div className="max-w-2xl mx-auto space-y-6">
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <Button variant="ghost" size="icon" onClick={() => navigate('/')}>
+            <Button variant="ghost" size="icon" onClick={() => navigate("/")}>
               <ArrowLeft className="w-5 h-5" />
             </Button>
             <h1 className="text-2xl font-bold text-zinc-900">Pengaturan Exambro</h1>
@@ -122,31 +115,18 @@ export default function Settings() {
           <CardContent className="space-y-6">
             <div className="space-y-2">
               <Label htmlFor="url">URL Website Ujian</Label>
-              <Input 
-                id="url" 
-                placeholder="https://exam.google.com/..." 
-                value={examUrl}
-                onChange={(e) => setExamUrl(e.target.value)}
-              />
+              <Input id="url" placeholder="https://exam.google.com/..." value={examUrl} onChange={(e) => setExamUrl(e.target.value)} />
               <p className="text-xs text-zinc-500 italic">Contoh: google.com atau https://exam-smpn1.com</p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div className="space-y-2">
                 <Label htmlFor="school">Nama Sekolah</Label>
-                <Input 
-                  id="school" 
-                  value={schoolName}
-                  onChange={(e) => setSchoolName(e.target.value)}
-                />
+                <Input id="school" value={schoolName} onChange={(e) => setSchoolName(e.target.value)} />
               </div>
               <div className="space-y-2">
                 <Label htmlFor="title">Judul Ujian</Label>
-                <Input 
-                  id="title" 
-                  value={examTitle}
-                  onChange={(e) => setExamTitle(e.target.value)}
-                />
+                <Input id="title" value={examTitle} onChange={(e) => setExamTitle(e.target.value)} />
               </div>
             </div>
           </CardContent>

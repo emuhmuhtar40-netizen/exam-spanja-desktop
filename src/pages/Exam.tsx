@@ -1,16 +1,16 @@
-import React, { useState, useEffect, useRef } from 'react';
-import { useNavigate } from 'react-router-dom';
-import { Button } from '@/src/components/ui/button';
-import { Card, CardContent } from '@/src/components/ui/card';
-import { SecurityOverlay } from '@/src/components/SecurityOverlay';
-import { Maximize2, Settings as SettingsIcon, ShieldCheck, Info, LogOut } from 'lucide-react';
-import { toast } from 'sonner';
+import React, { useState, useEffect, useRef } from "react";
+import { useNavigate } from "react-router-dom";
+import { Button } from "@/src/components/ui/button";
+import { Card, CardContent } from "@/src/components/ui/card";
+import { SecurityOverlay } from "@/src/components/SecurityOverlay";
+import { Maximize2, Settings as SettingsIcon, ShieldCheck, Info, LogOut } from "lucide-react";
+import { toast } from "sonner";
 
 export default function Exam() {
   const navigate = useNavigate();
-  const [examUrl, setExamUrl] = useState('');
-  const [schoolName, setSchoolName] = useState('SMPN 1 Manonjaya');
-  const [examTitle, setExamTitle] = useState('Ujian Sumatif Akhir Jenjang');
+  const [examUrl, setExamUrl] = useState("");
+  const [schoolName, setSchoolName] = useState("SMPN SATAP 1 PAGERAGEUNG");
+  const [examTitle, setExamTitle] = useState("Ujian Sumatif Akhir Jenjang");
   const [isStarted, setIsStarted] = useState(false);
   const [isFullscreen, setIsFullscreen] = useState(false);
   const [isViolated, setIsViolated] = useState(false);
@@ -18,11 +18,11 @@ export default function Exam() {
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const defaultUrl = 'https://ayifauzi21-cyber.github.io/portalsajbk26/';
-    const savedUrl = localStorage.getItem('exambro_url') || defaultUrl;
-    const savedSchool = localStorage.getItem('exambro_school') || 'SMPN 1 Manonjaya';
-    const savedTitle = localStorage.getItem('exambro_title') || 'Ujian Sumatif Akhir Jenjang';
-    
+    const defaultUrl = "https://asatbk-satap.vercel.app/";
+    const savedUrl = localStorage.getItem("exambro_url") || defaultUrl;
+    const savedSchool = localStorage.getItem("exambro_school") || "SMPN SATAP 1 PAGERAGEUNG";
+    const savedTitle = localStorage.getItem("exambro_title") || "Ujian Sumatif Akhir Jenjang";
+
     setExamUrl(savedUrl);
     setSchoolName(savedSchool);
     setExamTitle(savedTitle);
@@ -32,13 +32,13 @@ export default function Exam() {
     };
 
     const handleVisibilityChange = () => {
-      if (isStarted && document.visibilityState === 'hidden') {
+      if (isStarted && document.visibilityState === "hidden") {
         triggerViolation();
       }
     };
 
     const handleBlur = () => {
-      // Removed triggerViolation from blur to prevent false positives 
+      // Removed triggerViolation from blur to prevent false positives
       // when interacting with the iframe or browser UI.
       // visibilitychange is more reliable for app switching.
     };
@@ -54,39 +54,38 @@ export default function Exam() {
       // Only trigger if the change is significant and we are started
       if (isStarted && isFullscreen) {
         const threshold = 100; // Increased threshold to 100px
-        if (Math.abs(window.innerWidth - screen.width) > threshold || 
-            Math.abs(window.innerHeight - screen.height) > threshold) {
+        if (Math.abs(window.innerWidth - screen.width) > threshold || Math.abs(window.innerHeight - screen.height) > threshold) {
           triggerViolation();
         }
       }
     };
 
-    document.addEventListener('fullscreenchange', handleFullscreenChange);
-    window.addEventListener('visibilitychange', handleVisibilityChange);
-    window.addEventListener('blur', handleBlur);
-    window.addEventListener('focus', handleFocus);
-    window.addEventListener('resize', handleResize);
+    document.addEventListener("fullscreenchange", handleFullscreenChange);
+    window.addEventListener("visibilitychange", handleVisibilityChange);
+    window.addEventListener("blur", handleBlur);
+    window.addEventListener("focus", handleFocus);
+    window.addEventListener("resize", handleResize);
 
     return () => {
-      document.removeEventListener('fullscreenchange', handleFullscreenChange);
-      window.removeEventListener('visibilitychange', handleVisibilityChange);
-      window.removeEventListener('blur', handleBlur);
-      window.removeEventListener('focus', handleFocus);
-      window.removeEventListener('resize', handleResize);
+      document.removeEventListener("fullscreenchange", handleFullscreenChange);
+      window.removeEventListener("visibilitychange", handleVisibilityChange);
+      window.removeEventListener("blur", handleBlur);
+      window.removeEventListener("focus", handleFocus);
+      window.removeEventListener("resize", handleResize);
     };
   }, [isStarted, isFullscreen, isViolated]);
 
   const triggerViolation = () => {
     setIsViolated(true);
     setViolationCount((prev) => prev + 1);
-    toast.error('Pelanggaran Terdeteksi!', {
-      description: 'Layar terkunci. Hubungi pengawas.',
+    toast.error("Pelanggaran Terdeteksi!", {
+      description: "Layar terkunci. Hubungi pengawas.",
     });
   };
 
   const startExam = async () => {
     if (!examUrl) {
-      toast.error('URL Ujian belum dikonfigurasi oleh Guru');
+      toast.error("URL Ujian belum dikonfigurasi oleh Guru");
       return;
     }
 
@@ -96,21 +95,21 @@ export default function Exam() {
         setIsStarted(true);
       }
     } catch (err) {
-      toast.error('Gagal masuk ke mode layar penuh.');
+      toast.error("Gagal masuk ke mode layar penuh.");
       setIsStarted(true);
     }
   };
 
   const exitExam = () => {
-    const pass = prompt('Masukkan Password Pengawas untuk keluar:');
-    if (pass === 'guru123') {
+    const pass = prompt("Masukkan Password Pengawas untuk keluar:");
+    if (pass === "guru123") {
       if (document.fullscreenElement) {
         document.exitFullscreen();
       }
       setIsStarted(false);
       setIsViolated(false);
     } else {
-      alert('Password Salah!');
+      alert("Password Salah!");
     }
   };
 
@@ -123,13 +122,9 @@ export default function Exam() {
 
         <div className="w-full max-w-2xl space-y-8 text-center relative z-10">
           <div className="space-y-3">
-            <h1 className="text-4xl md:text-5xl font-black tracking-tighter text-white uppercase drop-shadow-lg">
-              {schoolName}
-            </h1>
+            <h1 className="text-4xl md:text-5xl font-black tracking-tighter text-white uppercase drop-shadow-lg">{schoolName}</h1>
             <div className="h-1 w-24 bg-blue-400 mx-auto rounded-full" />
-            <p className="text-xl text-blue-100 font-medium tracking-wide drop-shadow-md">
-              {examTitle}
-            </p>
+            <p className="text-xl text-blue-100 font-medium tracking-wide drop-shadow-md">{examTitle}</p>
           </div>
 
           <Card className="border-white/10 shadow-2xl overflow-hidden bg-white/95 backdrop-blur-sm rounded-3xl">
@@ -165,18 +160,18 @@ export default function Exam() {
                   </div>
                 </div>
 
-                <Button 
-                  size="lg" 
+                <Button
+                  size="lg"
                   className="w-full h-16 text-xl font-black bg-linear-to-r from-blue-600 to-indigo-700 hover:from-blue-700 hover:to-indigo-800 text-white rounded-2xl transition-all shadow-xl hover:shadow-blue-500/20 active:scale-95 border-b-4 border-indigo-900/30"
                   onClick={startExam}
                 >
                   MULAI UJIAN SEKARANG
                 </Button>
               </div>
-              
+
               <div className="bg-zinc-50/50 p-4 border-t border-zinc-100 flex justify-between items-center px-8">
-                <p className="text-[10px] text-zinc-400 font-bold uppercase tracking-widest">Exambro v1.3 • SMPN 1 Manonjaya</p>
-                <Button variant="ghost" size="sm" className="text-zinc-400 hover:text-blue-600 hover:bg-blue-50 transition-colors" onClick={() => navigate('/settings')}>
+                <p className="text-[10px] text-zinc-400 font-bold uppercase tracking-widest">Exambro v1.3 • SMPN SATAP 1 PAGERAGEUNG</p>
+                <Button variant="ghost" size="sm" className="text-zinc-400 hover:text-blue-600 hover:bg-blue-50 transition-colors" onClick={() => navigate("/settings")}>
                   <SettingsIcon className="w-4 h-4 mr-2" />
                   <span className="text-xs font-semibold uppercase tracking-wider">Akses Guru</span>
                 </Button>
@@ -191,15 +186,15 @@ export default function Exam() {
   return (
     <div className="fixed inset-0 bg-white z-50 flex flex-col select-none" ref={containerRef} onContextMenu={(e) => e.preventDefault()}>
       {/* Security Monitoring */}
-      <SecurityOverlay 
-        isViolated={isViolated} 
-        setIsViolated={setIsViolated} 
+      <SecurityOverlay
+        isViolated={isViolated}
+        setIsViolated={setIsViolated}
         violationCount={violationCount}
         onReset={() => {
           if (containerRef.current && !document.fullscreenElement) {
             containerRef.current.requestFullscreen().catch(() => {});
           }
-        }} 
+        }}
       />
 
       {/* Header Bar - Removed for total fullscreen in v1.4 */}
@@ -221,20 +216,11 @@ export default function Exam() {
             </div>
           </div>
         )}
-        
-        {/* Hidden Exit Button - Top Right Corner (Double Click) */}
-        <div 
-          className="absolute top-0 right-0 w-16 h-16 z-30 opacity-0 cursor-default"
-          onDoubleClick={exitExam}
-        />
 
-        <iframe 
-          src={examUrl} 
-          className="w-full h-full border-none absolute inset-0"
-          title="Exam Content"
-          allow="geolocation; microphone; camera; fullscreen; display-capture"
-          allowFullScreen
-        />
+        {/* Hidden Exit Button - Top Right Corner (Double Click) */}
+        <div className="absolute top-0 right-0 w-16 h-16 z-30 opacity-0 cursor-default" onDoubleClick={exitExam} />
+
+        <iframe src={examUrl} className="w-full h-full border-none absolute inset-0" title="Exam Content" allow="geolocation; microphone; camera; fullscreen; display-capture" allowFullScreen />
       </div>
     </div>
   );
